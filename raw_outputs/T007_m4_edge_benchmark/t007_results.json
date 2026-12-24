@@ -1,0 +1,240 @@
+{
+  "hardware": {
+    "cpu_brand": "Apple M4",
+    "mem_gb": 24.0,
+    "physical_cores": "10",
+    "logical_cores": "10",
+    "macos_version": "15.7.3",
+    "arch": "arm64",
+    "python": "3.13.12",
+    "torch": "2.15.0",
+    "mps_available": true,
+    "onnxruntime": "1.32.0",
+    "coremltools": "9.0"
+  },
+  "models": {
+    "TinySleepEdgeNet": {
+      "ckpt": "student_hard5s.pt",
+      "n_params": 61797,
+      "pt_size_kb": 267.34,
+      "fp32_weights_kb": 241.39,
+      "fp16_weights_kb": 120.7
+    },
+    "SingleChTeacherNet": {
+      "ckpt": "teacher_1ch_big.pt",
+      "n_params": 680517,
+      "pt_size_kb": 2678.05,
+      "fp32_weights_kb": 2658.27
+    }
+  },
+  "benchmarks": {
+    "epoch_30s": {
+      "student_pytorch_cpu": {
+        "mean_ms": 2.47,
+        "median_ms": 2.423,
+        "p95_ms": 2.951,
+        "min_ms": 2.176,
+        "runs": 100,
+        "peak_rss_mb": 296.1
+      },
+      "teacher_1ch_pytorch_cpu": {
+        "mean_ms": 0.979,
+        "median_ms": 0.928,
+        "p95_ms": 1.255,
+        "min_ms": 0.818,
+        "runs": 50,
+        "peak_rss_mb": 303.8
+      },
+      "student_pytorch_mps": {
+        "mean_ms": 2.159,
+        "median_ms": 2.212,
+        "p95_ms": 2.743,
+        "min_ms": 1.614,
+        "runs": 100,
+        "peak_rss_mb": 432.5
+      },
+      "student_onnx_cpu": {
+        "mean_ms": 0.141,
+        "median_ms": 0.136,
+        "p95_ms": 0.152,
+        "min_ms": 0.131,
+        "runs": 100,
+        "peak_rss_mb": 464.6
+      },
+      "student_coreml_fp32_cpu_only": {
+        "mean_ms": 0.234,
+        "median_ms": 0.244,
+        "p95_ms": 0.252,
+        "min_ms": 0.189,
+        "runs": 100,
+        "peak_rss_mb": 496.9
+      },
+      "student_coreml_fp32_all_ane_gpu_cpu": {
+        "mean_ms": 0.237,
+        "median_ms": 0.247,
+        "p95_ms": 0.256,
+        "min_ms": 0.187,
+        "runs": 100,
+        "peak_rss_mb": 500.0
+      },
+      "student_coreml_fp16_cpu_only": {
+        "mean_ms": 0.234,
+        "median_ms": 0.246,
+        "p95_ms": 0.253,
+        "min_ms": 0.196,
+        "runs": 100,
+        "peak_rss_mb": 510.5
+      },
+      "student_coreml_fp16_all_ane_gpu_cpu": {
+        "mean_ms": 0.231,
+        "median_ms": 0.244,
+        "p95_ms": 0.251,
+        "min_ms": 0.198,
+        "runs": 100,
+        "peak_rss_mb": 511.8
+      }
+    },
+    "night_8h_960ep": {
+      "student_pytorch_cpu": {
+        "mean_ms": 2131.06,
+        "median_ms": 2132.53,
+        "p95_ms": 2195.958,
+        "min_ms": 2027.785,
+        "runs": 15,
+        "peak_rss_mb": 1071.1
+      },
+      "teacher_1ch_pytorch_cpu": {
+        "mean_ms": 2353.397,
+        "median_ms": 2355.158,
+        "p95_ms": 2448.109,
+        "min_ms": 2220.362,
+        "runs": 7,
+        "peak_rss_mb": 1163.9
+      },
+      "student_pytorch_mps": {
+        "mean_ms": 634.146,
+        "median_ms": 634.31,
+        "p95_ms": 638.467,
+        "min_ms": 627.088,
+        "runs": 15,
+        "peak_rss_mb": 1300.6
+      },
+      "student_onnx_cpu": {
+        "mean_ms": 53.625,
+        "median_ms": 53.566,
+        "p95_ms": 55.842,
+        "min_ms": 51.833,
+        "runs": 15,
+        "peak_rss_mb": 1499.1
+      },
+      "student_coreml_fp32_cpu_only": {
+        "mean_ms": 604.761,
+        "median_ms": 605.099,
+        "p95_ms": 610.551,
+        "min_ms": 582.168,
+        "runs": 15,
+        "peak_rss_mb": 1717.8
+      },
+      "student_coreml_fp32_all_ane_gpu_cpu": {
+        "mean_ms": 583.853,
+        "median_ms": 584.208,
+        "p95_ms": 597.653,
+        "min_ms": 563.527,
+        "runs": 15,
+        "peak_rss_mb": 1674.2
+      },
+      "student_coreml_fp16_cpu_only": {
+        "mean_ms": 753.342,
+        "median_ms": 716.608,
+        "p95_ms": 883.92,
+        "min_ms": 696.103,
+        "runs": 15,
+        "peak_rss_mb": 1979.7
+      },
+      "student_coreml_fp16_all_ane_gpu_cpu": {
+        "mean_ms": 2620.285,
+        "median_ms": 2621.879,
+        "p95_ms": 2701.542,
+        "min_ms": 2521.303,
+        "runs": 15,
+        "peak_rss_mb": 1933.4
+      }
+    }
+  },
+  "exports": {
+    "onnx_epoch_30s_kb": 262.18,
+    "coreml_epoch_30s_fp32_kb": 308.87,
+    "coreml_epoch_30s_fp16_kb": 198.56,
+    "onnx_night_8h_960ep_kb": 262.19,
+    "coreml_night_8h_960ep_fp32_kb": 1208.02,
+    "coreml_night_8h_960ep_fp16_kb": 1097.71
+  },
+  "numerical_equivalence": {
+    "epoch_30s": {
+      "pytorch_mps": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "onnx_cpu": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp32_cpu_only": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp32_all_ane_gpu_cpu": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp16_cpu_only": {
+        "max_abs_diff": 0.004021,
+        "mean_abs_diff": 0.000956,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp16_all_ane_gpu_cpu": {
+        "max_abs_diff": 0.004021,
+        "mean_abs_diff": 0.000956,
+        "argmax_agreement": 1.0
+      }
+    },
+    "night_8h_960ep": {
+      "pytorch_mps": {
+        "max_abs_diff": 1e-06,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "onnx_cpu": {
+        "max_abs_diff": 6e-06,
+        "mean_abs_diff": 2e-06,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp32_cpu_only": {
+        "max_abs_diff": 2e-06,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp32_all_ane_gpu_cpu": {
+        "max_abs_diff": 2e-06,
+        "mean_abs_diff": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp16_cpu_only": {
+        "max_abs_diff": 0.134894,
+        "mean_abs_diff": 0.053095,
+        "argmax_agreement": 1.0
+      },
+      "coreml_fp16_all_ane_gpu_cpu": {
+        "max_abs_diff": 0.128966,
+        "mean_abs_diff": 0.040948,
+        "argmax_agreement": 1.0
+      }
+    }
+  },
+  "elapsed_sec": 184.1,
+  "stage": "completed"
+}

@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv*/
+venv/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dataset caches & intermediate outputs
+cache/
+datasets/
+*.edf
+*.mat
+*.npz
+*.tmp
+*.log
+
+# Large intermediate binary exports (keep curated final student .pt/.onnx in checkpoints/)
+*.onnx.data
+*.mlpackage/
