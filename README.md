@@ -27,6 +27,8 @@ Multimodal sleep foundation models (e.g., `SleepFMStager`, Thapa *et al.*, *Natu
 | `SomnoNet-Nano` (49.2K, Reinit.) | Matched 1-ch KD Control | 0.7087 / 0.6755 | 0.6970 / 0.6815 | 0.6790 / 0.6519 | 8.67% | 12.80% |
 | `SomnoNet-Nano` (49.2K, Reinit.) | **Privileged 5-s Hard KD (`Priv-5s`)** | **0.7199 / 0.7047** | **0.7281 / 0.7321** | **0.7040 / 0.6811** | **5.80%** | **8.49%** |
 
+![Cross-Center Ranking Inversion, Source Scaling, and Dual-Backbone Confirmation](figures/Fig2_source_inversion_and_3seed.png)
+
 ### Three-Tier Post-Sleep 8-h Edge Profiling (960 Epochs, FP32 ONNX CPU)
 
 | Device Tier | Backbone | 8-h Latency (Median) | Peak RSS (`VmHWM`) | Speedup vs. SomnoNet-Nano |
@@ -36,6 +38,24 @@ Multimodal sleep foundation models (e.g., `SleepFMStager`, Thapa *et al.*, *Natu
 | **Android** (Snapdragon 8 Gen 2, 4T C++ ORT 1.20.0) | `SomnoNet-Nano` (`230.4 KB`) | 3.98 s | 275.6 MB | 1.00$\times$ |
 | **1 GB Raspberry Pi 3B** (Cortex-A53, 4T ORT 1.32.0) | `TinySleepEdgeNet` (`262.6 KB`) | **1.78 s** | **169.8 MB** | **14.48$\times$** faster / **1.91$\times$** lower RAM |
 | **1 GB Raspberry Pi 3B** (Cortex-A53, 4T ORT 1.32.0) | `SomnoNet-Nano` (`230.4 KB`) | 25.80 s | 323.6 MB | 1.00$\times$ |
+
+![Three-Tier Post-Sleep 8-h Edge Latency and Peak Memory Footprint](figures/Fig5_m4_edge_benchmark.png)
+
+**Edge Deployment Takeaways:**
+- **Zero-PyTorch single-channel deployment:** `TinySleepEdgeNet` runs end-to-end from a `262 KB` FP32 ONNX export (`predict.py --ckpt checkpoints/tinynet_n933_priv5s_seed42.onnx`) using only one raw EEG channel.
+- **CPU outperforms mobile accelerators on long-sequence BiGRUs ("accelerator trap"):** FP32 CPU ONNX Runtime is **49$\times$ faster** than CoreML FP16 on Apple M4 (`53.6 ms` vs. `2.62 s`) and **4.2$\times$ faster** (vs. monolithic CPU) while avoiding the `758.5 MB` peak RSS spike of Android NNAPI (`1.10 s`).
+- **Memory-safe 40-epoch chunking for 1 GB SBCs:** Mathematically equivalent 40-epoch CNN chunking + full-night BiGRU decoding (`|Δ| ≤ 2.5 × 10⁻⁵`, 100% PyTorch–ORT argmax parity) cuts 1 GB Raspberry Pi 3B peak `VmHWM` RSS from `426.1 MB` (monolithic) to **`169.8 MB`**—well inside its `905 MB` usable RAM ceiling—while staying **14.5$\times$–15.8$\times$ faster** than `SomnoNet-Nano`.
+
+<details>
+<summary><strong>Additional Figures: Clinical N3% MAE, CAP Pathology Subgroups &amp; BOAS Wearable Transfer</strong></summary>
+
+<br>
+
+![Clinical N3% MAE and CAP 8 Pathology Subgroups](figures/Fig3_clinical_macro_and_cap_subgroups.png)
+
+![BOAS Dry-Electrode Headband Zero-Shot and Participant-Grouped Recalibration](figures/Fig4_boas_wearable_recalibration.png)
+
+</details>
 
 ---
 
